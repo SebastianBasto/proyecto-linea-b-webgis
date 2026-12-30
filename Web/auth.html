@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - WebGIS Red Farmacéutica</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="pagina-auth sin-sesion-activa">
+    <div id="map"></div>
+
+    <div class="overlay-acceso-mapa">
+        <div class="tarjeta-acceso-centrada">
+            <div class="encabezado-auth-pagina">
+                <h2>WebGIS Red Farmacéutica - Colombia</h2>
+                <a href="./index.html" class="volver-visor">← Volver al visor</a>
+            </div>
+
+            <div class="tabs-auth">
+                <button type="button" id="tab-login" class="tab-auth activo">Iniciar sesión</button>
+                <button type="button" id="tab-registro" class="tab-auth">Registrarse</button>
+            </div>
+
+            <div id="panel-sesion-actual" class="sesion-chip" style="display:none; margin-bottom:12px;"></div>
+
+            <form id="form-login" class="form-auth">
+                <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-auth">Entrar</button>
+            </form>
+
+            <form id="form-registro" class="form-auth" style="display:none;">
+                <input type="text" id="reg-nombre" placeholder="Nombre completo" required>
+                <input type="email" id="reg-email" placeholder="Correo electrónico" required>
+                <input type="password" id="reg-password" placeholder="Contraseña (mín. 4 caracteres)" required>
+                <button type="submit" class="btn-auth">Crear cuenta</button>
+         </form>
+
+            <div id="estado-auth" class="estado-auth"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const mapaFondoAuth = L.map('map', {
+            center: [4.57, -74.29],
+            zoom: 6,
+            zoomControl: false,
+            attributionControl: false,
+            dragging: false,
+            scrollWheelZoom: false,
+            doubleClickZoom: false,
+            boxZoom: false,
+            keyboard: false
+        });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+        }).addTo(mapaFondoAuth);
+    </script>
+    <script type="module" src="./js/auth-page.js"></script>
+</body>
+</html>

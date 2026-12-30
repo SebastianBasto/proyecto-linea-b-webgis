@@ -1,0 +1,16 @@
+﻿# Secretos
+.env
+
+# Backups pesados (GitHub no acepta archivos > 100 MB)
+backup_webgis.sql
+*.sql
+
+# Editor y temporales
+.vscode/
+__pycache__/
+*.pyc
+node_modules/
+
+# Capas geograficas pesadas
+Capas/
+*.geojson
